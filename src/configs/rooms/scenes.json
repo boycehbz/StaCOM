@@ -1,0 +1,83 @@
+{
+  "living-room": {
+    "asset_stem": "res1",
+    "sequence": "real_0055",
+    "background": "living-room.jpg",
+    "camera": {
+      "position": [
+        -6.209402,
+        1.577778,
+        0.945901
+      ],
+      "target": [
+        -1.428771,
+        1.543593,
+        2.410277
+      ],
+      "fov": 50.19382
+    },
+    "ambient_strength": 1.68,
+    "key_elevation": -61,
+    "key_azimuth": -36.1,
+    "actor_rgb": [
+      [
+        0.73,
+        0.453,
+        0.39
+      ],
+      [
+        0.54,
+        0.535,
+        0.75
+      ]
+    ],
+    "object_rgb": [
+      0.49,
+      0.69,
+      0.406
+    ],
+    "reflection_opacity": 0.12,
+    "key_strength": 0.88
+  },
+  "kitchen": {
+    "asset_stem": "res2",
+    "floor_from_resting_object": true,
+    "sequence": "real_0567",
+    "background": "kitchen.jpg",
+    "camera": {
+      "position": [
+        4.340869,
+        1.1,
+        -5.524723
+      ],
+      "target": [
+        1.869571,
+        1.344524,
+        -1.186515
+      ],
+      "fov": 26.02168
+    },
+    "ambient_strength": 1.84,
+    "key_elevation": -68,
+    "key_azimuth": 172.8,
+    "actor_rgb": [
+      [
+        0.556,
+        0.614,
+        0.82
+      ],
+      [
+        0.763,
+        0.56,
+        0.565
+      ]
+    ],
+    "object_rgb": [
+      0.53,
+      0.755,
+      0.569
+    ],
+    "reflection_opacity": 0.25,
+    "key_strength": 0.67
+  }
+}

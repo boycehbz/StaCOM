@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaCOM contact visualization</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 3rem auto; padding: 0 1.5rem; max-width: 76rem; color: #182934; background: #fafaf8; font: 1rem/1.5 Inter, system-ui, sans-serif }
+    h1 { margin: 0 0 1.5rem; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1 }
+    form, .clips { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)) }
+    label, input { display: block }
+    label { font-weight: 600 }
+    input { margin-top: .35rem; max-width: 100%; font: inherit }
+    button { justify-self: start; grid-column: 1 / -1; padding: .65rem 1.2rem; border: 0; border-radius: .35rem; background: #203b51; color: white; font: inherit; cursor: pointer }
+    figure { margin: 0 }
+    figcaption { font-weight: 600; margin: .8rem 0 .35rem }
+    video, img { display: block; max-width: 100%; border-radius: .35rem }
+    [role=alert] { color: #963722 }
+    .key { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .3em }
+  </style>
+</head>
+<body>
+  <h1>Contact visualization</h1>
+  <form method="post" enctype="multipart/form-data">
+    <label>Object mesh (.obj)<input type="file" name="mesh" accept=".obj" required></label>
+    <label>Object trajectory (.npy)<input type="file" name="trajectory" accept=".npy" required></label>
+    <label>Affordance (.npz, optional)<input type="file" name="affordance" accept=".npz"></label>
+    <label>GT contacts (.npz, optional)<input type="file" name="gt" accept=".npz"></label>
+    <button type="submit">Generate visualization</button>
+  </form>
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  {% if videos %}
+    <p><span class="key" style="background:#1fb852"></span>Person 1 &nbsp; <span class="key" style="background:#f26b1f"></span>Person 2</p>
+    <div class="clips">
+    {% for title, encoded in videos %}
+      <figure><figcaption>{{ title }}</figcaption><video controls playsinline preload="metadata" aria-label="{{ title }}" src="data:video/mp4;base64,{{ encoded }}"></video></figure>
+    {% endfor %}
+    </div>
+  {% endif %}
+  {% if chart %}
+    <figure><figcaption>Affordance scores</figcaption><img alt="Distribution of uploaded surface affordance scores" src="data:image/png;base64,{{ chart }}"></figure>
+  {% endif %}
+</body>
+</html>
